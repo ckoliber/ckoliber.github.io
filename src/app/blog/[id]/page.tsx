@@ -1,6 +1,5 @@
 import { compileMDX } from "next-mdx-remote/rsc";
 
-import Animator from "@/components/Animator";
 import Frame from "@/components/Frame";
 import Text from "@/components/Text";
 import Hero from "@/components/Hero";
@@ -30,8 +29,9 @@ export async function generateStaticParams() {
 }
 
 export default async function Page(props: any) {
+  const { id } = await props.params;
   const { content, frontmatter } = await compileMDX({
-    source: fs.readFileSync(`./src/posts/${props.params.id}.mdx`),
+    source: fs.readFileSync(`./src/posts/${id}.mdx`),
     options: {
       parseFrontmatter: true,
     },
@@ -55,9 +55,7 @@ export default async function Page(props: any) {
         <Text as="h1">{frontmatter.title as string}</Text>
       </Hero>
       <section className="flex flex-col items-center p-4 md:p-8">
-        <div className="container max-w-screen-xl">
-          <Animator manager="sequence">{content}</Animator>
-        </div>
+        <div className="container max-w-screen-xl">{content}</div>
       </section>
     </>
   );

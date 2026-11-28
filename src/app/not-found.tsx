@@ -10,12 +10,7 @@ export default function Page() {
         <div className="flex flex-col items-center">
           <Text as="h1">Page Not Found!</Text>
           <Link href="/">
-            <Frame
-              as="button"
-              size="small"
-              type="hftagon"
-              className="mt-8 px-8 py-4"
-            >
+            <Frame as="button" size="small" type="hftagon" className="mt-8 px-8 py-4">
               Goto Home
             </Frame>
           </Link>

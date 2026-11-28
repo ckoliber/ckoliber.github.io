@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 @font-face {
   font-family: Neuropolitical;
@@ -15,4 +13,274 @@
 @font-face {
   font-family: BYekan;
   src: url(/fonts/byekan/BYekan.ttf);
+}
+
+/* Theme (ported from the Arwes theme) */
+@theme {
+  /* Palette hues, see the palette classes below */
+  --hue-primary: 200;
+  --hue-secondary: 80;
+  --hue-success: 120;
+  --hue-warning: 40;
+  --hue-error: 0;
+  --hue-info: 220;
+
+  --color-background: hsla(200, 10%, 6%, 1);
+  --color-text: hsla(200, 10%, 73.62%, 1);
+  --color-heading: hsla(200, 84%, 54.74%, 1);
+  --color-link: hsla(80, 10%, 64.18%, 1);
+  --color-link-hover: hsla(80, 83%, 64.18%, 1);
+  --color-selection: hsla(80, 81%, 50%, 0.2);
+  --color-scrollbar: hsla(80, 87%, 26.42%, 1);
+  --color-scrollbar-hover: hsla(80, 85%, 45.3%, 1);
+  --color-scrollbar-track: hsla(200, 10%, 10%, 1);
+  --color-accent: hsla(200, 85%, 45.3%, 1);
+  --color-accent-dark: hsla(200, 87%, 26.42%, 1);
+}
+
+@layer base {
+  html,
+  body {
+    -webkit-font-smoothing: antialiased;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    scrollbar-color: var(--color-scrollbar) transparent;
+  }
+
+  body {
+    line-height: 1.8;
+  }
+
+  ::-webkit-scrollbar {
+    width: 0.625rem;
+    height: 0.625rem;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: var(--color-scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 0.2rem solid var(--color-scrollbar-track);
+    background: var(--color-scrollbar);
+    transition: background 0.15s ease-out;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-scrollbar-hover);
+  }
+
+  ::selection {
+    background-color: var(--color-selection);
+  }
+
+  /* Tailwind v4 no longer sets this */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    scroll-margin-top: 3rem;
+    font-weight: 600;
+    color: var(--color-heading);
+    text-shadow: 0 0 1px var(--color-heading);
+  }
+  h1 {
+    font-size: 1.75rem;
+  }
+  h2 {
+    font-size: 1.625rem;
+  }
+  h3 {
+    font-size: 1.5rem;
+  }
+  h4 {
+    font-size: 1.375rem;
+  }
+  h5 {
+    font-size: 1.25rem;
+  }
+  h6 {
+    font-size: 1.125rem;
+  }
+
+  p {
+    display: inline;
+  }
+
+  a {
+    color: var(--color-link);
+    text-shadow: 0 0 1px var(--color-link);
+    transition: color 0.15s ease-out;
+  }
+  a:hover {
+    color: var(--color-link-hover);
+  }
+  a:focus {
+    outline: 1px dashed var(--color-link-hover);
+  }
+
+  ul,
+  ol {
+    padding-left: 1rem;
+  }
+  :is(ul, ol) :is(ul, ol) {
+    margin-bottom: 0;
+  }
+  ul li::marker {
+    content: "≫ ";
+    font-size: 0.9em;
+    font-weight: bold;
+  }
+
+  code {
+    font-size: 75%;
+  }
+  pre {
+    border-width: 1px 0;
+    border-color: var(--color-accent-dark);
+    padding: 1rem;
+    font-size: 0.75rem;
+    background: linear-gradient(to right, hsla(200, 10%, 35.86%, 0.1), hsla(200, 10%, 7.54%, 0.1));
+  }
+
+  blockquote {
+    border-left: 0.125rem solid var(--color-accent);
+    padding: 1rem 1rem 1rem 1.125rem;
+    width: 100%;
+    background: linear-gradient(to right, hsla(200, 84%, 54.74%, 0.15), hsla(200, 84%, 54.74%, 0.05));
+    clip-path: polygon(0 0, calc(100% - 0.75rem) 0, 100% 0.75rem, 100% calc(100% - 0.75rem), calc(100% - 0.75rem) 100%, 0 100%);
+  }
+
+  table {
+    border-collapse: separate;
+    border-spacing: 0.25rem;
+    width: 100%;
+    text-align: left;
+  }
+  thead tr {
+    font-size: 0.875rem;
+    color: hsla(200, 10%, 54.74%, 1);
+    background: linear-gradient(to top, hsla(200, 87%, 26.42%, 0.2), hsla(200, 87%, 26.42%, 0.05));
+  }
+  :is(thead th, thead td) {
+    border-bottom: 1px solid var(--color-accent-dark);
+  }
+  tbody tr {
+    background-color: hsla(200, 88%, 16.98%, 0.1);
+    transition: background-color 0.15s ease-out;
+  }
+  tbody tr:hover {
+    background-color: hsla(200, 88%, 16.98%, 0.3);
+  }
+  th,
+  td {
+    padding: 0.25rem 0.75rem;
+    vertical-align: top;
+  }
+
+  figure img {
+    clip-path: polygon(0 0.75rem, 0.75rem 0, 100% 0, 100% 100%, 0 100%);
+  }
+  figcaption {
+    padding: 0.5rem 1rem;
+    background-color: hsla(200, 88%, 16.98%, 0.2);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.75rem), calc(100% - 0.75rem) 100%, 0 100%);
+  }
+
+  hr {
+    position: relative;
+    border: none;
+    background: linear-gradient(to right, hsla(200, 81%, 50%, 0.075), hsla(200, 81%, 50%, 0.225));
+    width: 100%;
+    height: 1px;
+  }
+  hr::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 1.5rem;
+    border-bottom: 1px solid hsla(200, 81%, 50%, 0.275);
+  }
+}
+
+/* Palettes, the later class wins (e.g. "primary warning") */
+@layer components {
+  .primary {
+    --hue: var(--hue-primary);
+  }
+  .secondary {
+    --hue: var(--hue-secondary);
+  }
+  .success {
+    --hue: var(--hue-success);
+  }
+  .warning {
+    --hue: var(--hue-warning);
+  }
+  .error {
+    --hue: var(--hue-error);
+  }
+  .info {
+    --hue: var(--hue-info);
+  }
+
+  :is(.primary, .secondary, .success, .warning, .error, .info) {
+    color: hsla(var(--hue), 10%, 73.62%, 1);
+    transition: color 200ms ease-out;
+
+    &:is(h1, h2, h3, h4, h5, h6) {
+      color: hsla(var(--hue), 85%, 45.3%, 1);
+      text-shadow: 0 0 2px hsla(var(--hue), 85%, 45.3%, 1);
+    }
+
+    &:is(hr) {
+      background-color: hsla(var(--hue), 85%, 45.3%, 1);
+      box-shadow: 0 0 2px hsla(var(--hue), 85%, 45.3%, 1);
+    }
+
+    &:is(button) {
+      text-shadow: 0 0 2px hsla(var(--hue), 10%, 73.62%, 1);
+    }
+
+    &:is(button):hover {
+      color: hsla(var(--hue), 10%, 83.06%, 1);
+      text-shadow: 0 0 2px hsla(var(--hue), 10%, 83.06%, 1);
+    }
+  }
+}
+
+/* Frame SVG paths, lines are drawn in by animating the dash offset */
+@utility frame-bg {
+  --frame-color: hsla(var(--hue), 10%, 12%, 0.5);
+  color: var(--frame-color);
+  filter: drop-shadow(0 0 4px var(--frame-color));
+  transition:
+    color 200ms ease-out,
+    opacity 200ms ease-out;
+
+  figure & {
+    --frame-color: hsla(var(--hue), 10%, 12%, 0.1);
+  }
+  button:hover & {
+    --frame-color: hsla(var(--hue), 10%, 4%, 0.5);
+  }
+}
+
+@utility frame-line {
+  --frame-color: hsla(var(--hue), 85%, 45.3%, 1);
+  color: var(--frame-color);
+  filter: drop-shadow(0 0 4px var(--frame-color));
+  transition:
+    color 200ms ease-out,
+    opacity 200ms ease-out,
+    stroke-dashoffset 200ms ease-out;
+
+  button:hover & {
+    --frame-color: hsla(var(--hue), 81%, 83.06%, 1);
+  }
 }

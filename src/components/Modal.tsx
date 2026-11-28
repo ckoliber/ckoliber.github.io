@@ -3,11 +3,9 @@
 import { useCallback, useEffect, useState, useRef, useId } from "react";
 import { createPortal } from "react-dom";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faClose } from "@fortawesome/free-solid-svg-icons";
+import Icon, { faClose } from "@/components/Icon";
 
-import { Animator } from "@arwes/react";
-
+import Animator from "./Animator";
 import Frame from "./Frame";
 
 export interface ModalProps {
@@ -34,7 +32,7 @@ export default function Component(props: ModalProps) {
     };
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
-  }, []);
+  }, [onClose]);
 
   console.log(typeof props.button);
 
@@ -57,32 +55,19 @@ export default function Component(props: ModalProps) {
           setOpen(true);
           setShow(true);
         })}
-      <Animator root active={show}>
+      <Animator active={show}>
         {open &&
           createPortal(
-            <div
-              className="fixed z-10 left-0 right-0 top-0 bottom-0 mx-auto bg-black/90"
-              onClick={onClose}
-              ref={overlay}
-            >
-              <div
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full sm:w-10/12 md:w-8/12 lg:w-1/2 p-6"
-                ref={wrapper}
-              >
-                <Frame
-                  size="small"
-                  type="kranox"
-                  className="info px-8 py-4 spacing-4"
-                >
+            <div className="fixed z-10 left-0 right-0 top-0 bottom-0 mx-auto bg-black/90" onClick={onClose} ref={overlay}>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full sm:w-10/12 md:w-8/12 lg:w-1/2 p-6" ref={wrapper}>
+                <Frame size="small" type="kranox" className="info px-8 py-4 spacing-4">
                   <div className="w-full flex justify-end pe-2">
                     <Frame as="button" onClick={onClose}>
-                      <FontAwesomeIcon icon={faClose} size="2x" />
+                      <Icon icon={faClose} size="2x" />
                     </Frame>
                   </div>
                   <Frame as="hr" className="mt-2 mb-4" />
-                  <div className={props.className}>
-                    <Animator manager="stagger">{props.children}</Animator>
-                  </div>
+                  <div className={props.className}>{props.children}</div>
                 </Frame>
               </div>
             </div>,

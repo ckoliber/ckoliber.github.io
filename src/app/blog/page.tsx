@@ -17,11 +17,7 @@ export default async function Page() {
         <div className="container max-w-screen-xl">
           {posts.map(({ id, frontmatter }, idx) => (
             <Link key={idx} href={`/blog/${id}`}>
-              <Card
-                logo={frontmatter.logo as string}
-                date={frontmatter.date as string}
-                title={frontmatter.title as string}
-              >
+              <Card logo={frontmatter.logo as string} date={frontmatter.date as string} title={frontmatter.title as string}>
                 <Text as="p">{frontmatter.description as string}</Text>
               </Card>
             </Link>
