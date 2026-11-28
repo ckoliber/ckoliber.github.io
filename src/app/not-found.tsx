@@ -1,21 +1,14 @@
-import Frame from "@/components/Frame";
-import Text from "@/components/Text";
 import Hero from "@/components/Hero";
 import Link from "next/link";
 
 export default function Page() {
   return (
-    <>
-      <Hero image="/images/hero.jpg">
-        <div className="flex flex-col items-center">
-          <Text as="h1">Page Not Found!</Text>
-          <Link href="/">
-            <Frame as="button" size="small" type="hftagon" className="mt-8 px-8 py-4">
-              Goto Home
-            </Frame>
-          </Link>
-        </div>
-      </Hero>
-    </>
+    <Hero image="/images/hero.webp">
+      <span className="font-mono text-xs uppercase tracking-[0.3em] text-primary">{"// Error 404"}</span>
+      <h1>Page Not Found</h1>
+      <Link href="/" className="btn btn-primary">
+        Go Home
+      </Link>
+    </Hero>
   );
 }

@@ -1,17 +1,20 @@
-import Frame from "@/components/Frame";
-import Text from "@/components/Text";
 import Hero from "@/components/Hero";
 import Card from "@/components/Card";
 import Link from "next/link";
 
 import Icon, { faExternalLink } from "@/components/Icon";
+import { meta } from "../site";
+
+export const metadata = meta(
+  "CV",
+  "Work experience, technical skills, honors, education and certifications of Hoomaan Nemati, Senior DevOps Engineer.",
+  "/cv/",
+);
 
 function Experiences() {
   return (
     <>
-      <Text id="work" as="h2" className="warning">
-        Work Experiences
-      </Text>
+      <h2 id="work">Work Experiences</h2>
       <Card date="Nov 2025 -- Present" title="Gridfuse.com" subtitle="DevOps Engineer (Full-time)" location="Leipzig, Germany">
         <ul>
           <li>Set up SNMP monitoring for hardware devices across multiple regions</li>
@@ -101,9 +104,7 @@ function Experiences() {
           <li>Managed full-stack development, including server infrastructure and client interfaces</li>
         </ul>
       </Card>
-      <Text id="research" as="h2" className="warning">
-        Research Experiences
-      </Text>
+      <h2 id="research">Research Experiences</h2>
       <Card
         date="Feb 2023 -- Aug 2024"
         title="Graduate Research Assistant"
@@ -118,9 +119,7 @@ function Experiences() {
           <li>Monitored metrics with TensorBoard</li>
         </ul>
       </Card>
-      <Text id="teaching" as="h2" className="warning">
-        Teaching Experiences
-      </Text>
+      <h2 id="teaching">Teaching Experiences</h2>
       <Card date="Oct 2023 -- Feb 2024" title="Machine Learning" subtitle="Prof. Bagher Babaali" location="University of Tehran">
         <ul>
           <li>Assisted in teaching machine learning topics and troubleshooting student issues</li>
@@ -159,115 +158,61 @@ function Experiences() {
   );
 }
 
+const honors = [
+  ["2021", "Ranked 18th in the Iranian university entrance exam for the Master's Degree in Computer Science"],
+  [
+    "2016",
+    "Ranked top 1% among more than 190,000 students who participated in nationwide entrance examination of undergraduate studies in Iranian universities",
+  ],
+];
+
 function Honors() {
   return (
     <>
-      <Text as="h2" className="warning mb-4">
-        Honors & Awards
-      </Text>
-      <ul>
-        <li>
-          <div className="flex flex-col md:flex-row md:justify-between">
-            <p className="text-start md:text-end mb-2 md:mb-0">
-              Ranked 18th in the Iranian university entrance exam for the Master&apos;s Degree in Computer Science
-            </p>
-            <b>2021</b>
+      <h2 id="honors">Honors &amp; Awards</h2>
+      <div className="hud mt-6 divide-y divide-primary/15 px-6 py-2">
+        {honors.map(([year, text]) => (
+          <div key={year} className="flex flex-col gap-2 py-3 md:flex-row md:items-baseline">
+            <h4 className="m-0 md:w-64 md:shrink-0">{year}</h4>
+            <p>{text}</p>
           </div>
-        </li>
-        <li>
-          <div className="flex flex-col md:flex-row md:justify-between">
-            <p className="text-start md:text-end mb-2 md:mb-0">
-              Ranked top 1% among more than 190,000 students who participated in nationwide entrance examination of undergraduate studies in Iranian
-              universities
-            </p>
-            <b>2016</b>
-          </div>
-        </li>
-      </ul>
+        ))}
+      </div>
     </>
   );
 }
 
+const skills = [
+  ["Programming Languages", "C/C++, C#, Java, JavaScript, TypeScript, Python, Erlang, Golang, MATLAB"],
+  ["Client Development", "HTML/CSS, Tailwind CSS, React, React Native, Android Studio, Electron JS, Qt/QML (C++)"],
+  ["Machine/Deep Learning", "NumPy, OpenCV, Pandas, Seaborn, Matplotlib, PyTorch, TensorFlow, Hugging Face, scikit-learn"],
+  ["Storage & Database", "PostgreSQL, MSSQL, MySQL, SQLite, ScyllaDB, ClickHouse, RabbitMQ, Kafka, Redis, MinIO"],
+  ["Container Orchestration", "Podman, Docker, Docker Compose, Docker Swarm, Kubernetes (K3s, RKE2, EKS), Helm, Nomad"],
+  ["High Performance Computing", "Slurm, Sun Grid Engine, Rocks Cluster, NVIDIA Enroot, NVIDIA Pyxis, Singularity, Apptainer"],
+  ["Infrastructure & Cloud", "Terragrunt, Terraform, Ansible, Packer, ESXi, OpenStack, Hetzner Cloud, GCP, AWS"],
+  ["Monitoring & Alerting", "Grafana, Grafana OnCall, Prometheus, Promtail, OpenTelemetry, Loki, Mimir, Tempo, Alloy"],
+  ["CI/CD & Automation", "Drone CI, GitLab CI, Travis CI, GitHub Actions, Azure Pipelines, Argo CD, GitOps"],
+  ["Workflow Orchestration", "N8n, Temporal, Camunda (BPMS), ProcessMaker (BPMS), Process360 (BPMS)"],
+];
+
 function Skills() {
   return (
     <>
-      <Text as="h2" className="warning mb-4">
-        Technical Skills
-      </Text>
-      <ul>
-        <li className="w-full pr-8">
-          <div className="flex flex-col md:flex-row md:justify-between">
-            <b>Programming Languages</b>
-            <i className="text-start md:text-end mb-2 md:mb-0">C/C++, C#, Java, JavaScript, TypeScript, Python, Erlang, Golang, MATLAB</i>
+      <h2 id="skills">Technical Skills</h2>
+      <div className="hud mt-6 divide-y divide-primary/15 px-6 py-2">
+        {skills.map(([group, items]) => (
+          <div key={group} className="flex flex-col gap-2 py-3 md:flex-row md:items-baseline">
+            <h4 className="m-0 md:w-64 md:shrink-0">{group}</h4>
+            <div className="flex flex-wrap gap-2">
+              {items.split(/, (?![^(]*\))/).map((item) => (
+                <span key={item} className="badge badge-outline badge-primary font-mono">
+                  {item}
+                </span>
+              ))}
+            </div>
           </div>
-        </li>
-        <li className="w-full pr-8">
-          <div className="flex flex-col md:flex-row md:justify-between">
-            <b>Client Development</b>
-            <i className="text-start md:text-end mb-2 md:mb-0">
-              HTML/CSS, Tailwind CSS, React, React Native, Android Studio, Electron JS, Qt/QML (C++)
-            </i>
-          </div>
-        </li>
-        <li className="w-full pr-8">
-          <div className="flex flex-col md:flex-row md:justify-between">
-            <b>Machine/Deep Learning</b>
-            <i className="text-start md:text-end mb-2 md:mb-0">
-              NumPy, OpenCV, Pandas, Seaborn, Matplotlib, PyTorch, TensorFlow, Hugging Face, scikit-learn
-            </i>
-          </div>
-        </li>
-        <li className="w-full pr-8">
-          <div className="flex flex-col md:flex-row md:justify-between">
-            <b>Storage & Database</b>
-            <i className="text-start md:text-end mb-2 md:mb-0">
-              PostgreSQL, MSSQL, MySQL, SQLite, ScyllaDB, ClickHouse, RabbitMQ, Kafka, Redis, MinIO
-            </i>
-          </div>
-        </li>
-        <li className="w-full pr-8">
-          <div className="flex flex-col md:flex-row md:justify-between">
-            <b>Container Orchestration</b>
-            <i className="text-start md:text-end mb-2 md:mb-0">
-              Podman, Docker, Docker Compose, Docker Swarm, Kubernetes (K3s, RKE2, EKS), Helm, Nomad
-            </i>
-          </div>
-        </li>
-        <li className="w-full pr-8">
-          <div className="flex flex-col md:flex-row md:justify-between">
-            <b>High Performance Computing</b>
-            <i className="text-start md:text-end mb-2 md:mb-0">
-              Slurm, Sun Grid Engine, Rocks Cluster, NVIDIA Enroot, NVIDIA Pyxis, Singularity, Apptainer
-            </i>
-          </div>
-        </li>
-        <li className="w-full pr-8">
-          <div className="flex flex-col md:flex-row md:justify-between">
-            <b>Infrastructure & Cloud</b>
-            <i className="text-start md:text-end mb-2 md:mb-0">Terragrunt, Terraform, Ansible, Packer, ESXi, OpenStack, Hetzner Cloud, GCP, AWS</i>
-          </div>
-        </li>
-        <li className="w-full pr-8">
-          <div className="flex flex-col md:flex-row md:justify-between">
-            <b>Monitoring & Alerting</b>
-            <i className="text-start md:text-end mb-2 md:mb-0">
-              Grafana, Grafana OnCall, Prometheus, Promtail, OpenTelemetry, Loki, Mimir, Tempo, Alloy
-            </i>
-          </div>
-        </li>
-        <li className="w-full pr-8">
-          <div className="flex flex-col md:flex-row md:justify-between">
-            <b>CI/CD & Automation</b>
-            <i className="text-start md:text-end mb-2 md:mb-0">Drone CI, GitLab CI, Travis CI, GitHub Actions, Azure Pipelines, Argo CD, GitOps</i>
-          </div>
-        </li>
-        <li className="w-full pr-8">
-          <div className="flex flex-col md:flex-row md:justify-between">
-            <b>Workflow Orchestration</b>
-            <i className="text-start md:text-end mb-2 md:mb-0">N8n, Temporal, Camunda (BPMS), ProcessMaker (BPMS), Process360 (BPMS)</i>
-          </div>
-        </li>
-      </ul>
+        ))}
+      </div>
     </>
   );
 }
@@ -275,54 +220,50 @@ function Skills() {
 function Education() {
   return (
     <>
-      <Text as="h2" className="warning mb-4">
-        Education
-      </Text>
+      <h2>Education</h2>
       <Card
-        logo="/images/tehran_university.jpg"
+        logo="/images/tehran_university.webp"
         date="Sep 2021 -- Aug 2024"
         title="M.Sc in Computer Science"
         subtitle="University of Tehran"
         location="Tehran, Iran"
       >
-        <ul className="grid grid-cols-1">
-          <li className="w-full md:pr-8">
+        <ul>
+          <li>
             GPA: <b>17.74 / 20</b>
           </li>
-          <li className="w-full md:pr-8">
+          <li>
             Thesis: <b>Seizure detection from multi-channel EEG using Graph Neural Networks</b>
           </li>
         </ul>
-        <Frame as="hr" className="my-2" />
-        <Text as="h4" className="secondary">
-          Covered Courses
-        </Text>
-        <ul className="grid grid-cols-1">
-          <li className="w-full md:pr-8">
+        <hr className="my-3" />
+        <h4>Covered Courses</h4>
+        <ul>
+          <li>
             <div className="flex justify-between">
               <b>Digital Image Processing</b>
               <i>17/20</i>
             </div>
           </li>
-          <li className="w-full md:pr-8">
+          <li>
             <div className="flex justify-between">
               <b>Natural Language Processing</b>
               <i>19.12/20</i>
             </div>
           </li>
-          <li className="w-full md:pr-8">
+          <li>
             <div className="flex justify-between">
               <b>Advanced Computation Theory</b>
               <i>18.5/20</i>
             </div>
           </li>
-          <li className="w-full md:pr-8">
+          <li>
             <div className="flex justify-between">
               <b>Advanced Theory of Algorithms</b>
               <i>14.75/20</i>
             </div>
           </li>
-          <li className="w-full md:pr-8">
+          <li>
             <div className="flex justify-between">
               <b>Machine Learning</b>
               <i>18.45/20</i>
@@ -331,62 +272,60 @@ function Education() {
         </ul>
       </Card>
       <Card
-        logo="/images/kharazmi_university.jpg"
+        logo="/images/kharazmi_university.webp"
         date="Sep 2016 -- Jan 2021"
         title="B.Sc in Computer Science"
         subtitle="Kharazmi University"
         location="Tehran, Iran"
       >
-        <ul className="grid grid-cols-1">
-          <li className="w-full md:pr-8">
+        <ul>
+          <li>
             Last two years GPA: <b>16.98 / 20</b>
           </li>
-          <li className="w-full md:pr-8">
+          <li>
             Total GPA: <b>16.12 / 20</b>
           </li>
         </ul>
-        <Frame as="hr" className="my-2" />
-        <Text as="h4" className="secondary">
-          Selected Courses
-        </Text>
-        <ul className="grid grid-cols-1">
-          <li className="w-full md:pr-8">
+        <hr className="my-3" />
+        <h4>Selected Courses</h4>
+        <ul>
+          <li>
             <div className="flex justify-between">
               <b>Artificial Intelligence</b>
               <i>19.1/20</i>
             </div>
           </li>
-          <li className="w-full md:pr-8">
+          <li>
             <div className="flex justify-between">
               <b>Computer Graphics</b>
               <i>20/20</i>
             </div>
           </li>
-          <li className="w-full md:pr-8">
+          <li>
             <div className="flex justify-between">
               <b>Principles of Operating Systems</b>
               <i>20/20</i>
             </div>
           </li>
-          <li className="w-full md:pr-8">
+          <li>
             <div className="flex justify-between">
               <b>Principles of Computer Systems</b>
               <i>20/20</i>
             </div>
           </li>
-          <li className="w-full md:pr-8">
+          <li>
             <div className="flex justify-between">
               <b>Principles of Logic and Set Theory</b>
               <i>20/20</i>
             </div>
           </li>
-          <li className="w-full md:pr-8">
+          <li>
             <div className="flex justify-between">
               <b>Compiler</b>
               <i>20/20</i>
             </div>
           </li>
-          <li className="w-full md:pr-8">
+          <li>
             <div className="flex justify-between">
               <b>Database</b>
               <i>19/20</i>
@@ -395,17 +334,17 @@ function Education() {
         </ul>
       </Card>
       <Card
-        logo="/images/mandegar_alborz_highschool.jpg"
+        logo="/images/mandegar_alborz_highschool.webp"
         date="Sep 2012 -- Aug 2016"
         title="Diploma of Mathematics and Physics"
         subtitle="Mandegar Alborz High School"
         location="Tehran, Iran"
       >
-        <ul className="grid grid-cols-1">
-          <li className="w-full md:pr-8">
+        <ul>
+          <li>
             High school GPA: <b>18.59 / 20</b>
           </li>
-          <li className="w-full md:pr-8">
+          <li>
             Pre-university GPA: <b>18.03 / 20</b>
           </li>
         </ul>
@@ -417,146 +356,134 @@ function Education() {
 function Licenses() {
   return (
     <>
-      <Text as="h2" className="warning mb-4">
-        Licenses & Certifications
-      </Text>
+      <h2>Licenses & Certifications</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
-        <Card logo="/assets/mcp.png" title="Fundamentals of MCP" subtitle="Hugging Face" date="Jul 2025" modalable />
-        <Card logo="/assets/agents.png" title="AI Agents Fundamentals" subtitle="Hugging Face" date="Apr 2025" modalable />
-        <Card logo="/assets/nbml.png" title="Brain Mapping Spring School" subtitle="National Brain Mapping Laboratory" date="Apr 2023" modalable>
-          <Text as="h4" className="secondary">
-            Covered Topics
-          </Text>
-          <ul className="grid grid-cols-1">
-            <li className="w-full md:pr-8">Fundamentals of neuroscience, cognitive science and brain mapping</li>
-            <li className="w-full md:pr-8">Introduction to anatomy and physiology of the brain</li>
-            <li className="w-full md:pr-8">Fundamentals of EEG, MRI, fNIRS, iTMS/TES, and neurofeedback</li>
-            <li className="w-full md:pr-8">Introduction to virtual reality and eye tracking technology</li>
-            <li className="w-full md:pr-8">Introduction to cognitive assessment and rehabilitation tools</li>
-            <li className="w-full md:pr-8">Machine intelligence (application of artificial intelligence in visual neuroscience)</li>
+        <Card logo="/assets/mcp.webp" title="Fundamentals of MCP" subtitle="Hugging Face" date="Jul 2025" modalable />
+        <Card logo="/assets/agents.webp" title="AI Agents Fundamentals" subtitle="Hugging Face" date="Apr 2025" modalable />
+        <Card logo="/assets/nbml.webp" title="Brain Mapping Spring School" subtitle="National Brain Mapping Laboratory" date="Apr 2023" modalable>
+          <h4>Covered Topics</h4>
+          <ul>
+            <li>Fundamentals of neuroscience, cognitive science and brain mapping</li>
+            <li>Introduction to anatomy and physiology of the brain</li>
+            <li>Fundamentals of EEG, MRI, fNIRS, iTMS/TES, and neurofeedback</li>
+            <li>Introduction to virtual reality and eye tracking technology</li>
+            <li>Introduction to cognitive assessment and rehabilitation tools</li>
+            <li>Machine intelligence (application of artificial intelligence in visual neuroscience)</li>
           </ul>
         </Card>
-        <Card logo="/assets/cka.png" title="Certified Kubernetes Administrator (CKA)" subtitle="Udemy" date="Oct 2020" modalable>
-          <Text as="h4" className="secondary">
-            Covered Topics
-          </Text>
+        <Card logo="/assets/cka.webp" title="Certified Kubernetes Administrator (CKA)" subtitle="Udemy" date="Oct 2020" modalable>
+          <h4>Covered Topics</h4>
           <ul>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Core Concepts:</b> Cluster architecture, API primitives, services, and networking
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Scheduling:</b> Labels, selectors, resource limits, manual and automatic scheduling, taints, tolerations, and node affinity
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Logging & Monitoring:</b> Monitoring cluster components and managing application logs
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Application Lifecycle Management:</b> Rolling updates, rollbacks, deployments, jobs, CronJobs, ConfigMaps, Secrets, and
               multi-container pods
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Cluster Maintenance:</b> Cluster upgrades, operating system upgrades, backup, and restore
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Security:</b> Authentication, authorization, TLS certificates, network policies, security contexts, and secure images
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Storage:</b> Persistent Volumes, Persistent Volume Claims, storage classes, and applications with persistent storage
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Networking:</b> Network primitives, pod networking, CNI, service networking, and Ingress
             </li>
-            <li className="w-full md:pr-8">Installation, Configuration & Validation, Troubleshooting</li>
+            <li>Installation, Configuration & Validation, Troubleshooting</li>
           </ul>
         </Card>
-        <Card logo="/assets/ckad.png" title="Kubernetes Certified Application Developer (CKAD)" subtitle="Udemy" date="Aug 2020" modalable>
-          <Text as="h4" className="secondary">
-            Covered Topics
-          </Text>
+        <Card logo="/assets/ckad.webp" title="Kubernetes Certified Application Developer (CKAD)" subtitle="Udemy" date="Aug 2020" modalable>
+          <h4>Covered Topics</h4>
           <ul>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Core Concepts:</b> Cluster architecture, API primitives, Pods, YAML, ReplicaSets, Deployments, Namespaces, and imperative commands
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Configuration:</b> Configuring containers, Multi-container pods, ConfigMaps, Secrets, resource requirements, security contexts, and
               service accounts
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Observability:</b> Readiness and liveness probes, container logging, and monitoring applications
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Pod Design:</b> Labels, selectors, annotations, rolling updates, rollbacks, Jobs, and CronJobs
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Services & Networking:</b> Services, NetworkPolicies, and Ingress
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>State Persistence:</b> Volumes, Persistent Volumes, Persistent Volume Claims, and storage classes
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Security:</b> Authentication, authorization, RBAC, cluster roles, role bindings, admission controllers, and custom resource
               definitions
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Additional topics</b>: Helm fundamentals, Kubernetes challenges, certification tips, lightning labs, and mock exams
             </li>
           </ul>
         </Card>
-        <Card logo="/assets/swarm.png" title="Docker - SWARM - Hands-on - DevOps" subtitle="Udemy" date="Jun 2020" modalable>
-          <Text as="h4" className="secondary">
-            Covered Topics
-          </Text>
+        <Card logo="/assets/swarm.webp" title="Docker - SWARM - Hands-on - DevOps" subtitle="Udemy" date="Jun 2020" modalable>
+          <h4>Covered Topics</h4>
           <ul>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Docker Compose:</b> In-depth concepts, Hands-on exercises
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Docker Swarm:</b> Architecture and concepts, Setting up a Swarm cluster, Managing services, discovery, and load balancing
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Docker Stacks:</b> Deploying multi-service applications, Placement constraints
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>CI/CD with Docker:</b> Integration and workflow, Docker Registry setup and usage
             </li>
-            <li className="w-full md:pr-8">Advanced networking with overlay networks</li>
+            <li>Advanced networking with overlay networks</li>
           </ul>
         </Card>
         <Card
-          logo="/assets/ccna.png"
+          logo="/assets/ccna.webp"
           title="Cisco Certified Network Associate (CCNA)"
           subtitle="Tehran Institute of Technology"
           date="Nov 2016"
           modalable
         >
-          <Text as="h4" className="secondary">
-            Covered Topics
-          </Text>
+          <h4>Covered Topics</h4>
           <ul>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Network Fundamentals:</b> OSI and TCP/IP models, IP addressing and subnetting, Network components (routers, switches, etc.)
             </li>
 
-            <li className="w-full md:pr-8">
+            <li>
               <b>LAN Switching Technologies:</b> Ethernet and switching concepts, VLANs and Inter-VLAN routing, Spanning Tree Protocol (STP)
             </li>
 
-            <li className="w-full md:pr-8">
+            <li>
               <b>Routing Technologies:</b> IP routing concepts, Static and dynamic routing, Routing protocols (RIPv2, EIGRP, OSPF)
             </li>
 
-            <li className="w-full md:pr-8">
+            <li>
               <b>WAN Technologies:</b> WAN concepts and technologies, Point-to-Point Protocol (PPP), Frame Relay
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Infrastructure Services:</b> Dynamic Host Configuration Protocol (DHCP), Network Address Translation (NAT), Network Time Protocol
               (NTP)
             </li>
 
-            <li className="w-full md:pr-8">
+            <li>
               <b>Infrastructure Maintenance:</b> Device management and maintenance, IOS backup and restore, Network troubleshooting
             </li>
-            <li className="w-full md:pr-8">
+            <li>
               <b>Infrastructure Security:</b> Access control lists (ACLs), Device security features, Remote access (Telnet, SSH)
             </li>
           </ul>
@@ -569,25 +496,22 @@ function Licenses() {
 export default function Page() {
   return (
     <>
-      <Hero id="cv" image="/images/break_resume.jpg" height="70vh">
-        <Link href="/assets/Hoomaan_Nemati_CV_en.pdf" target="_blank">
-          <Frame as="button" size="small" type="hftagon" className="mt-8 px-8 py-4">
-            Download CV
-          </Frame>
+      <Hero id="cv" nav="/cv/" image="/images/break_resume.webp" height="50svh">
+        <h1>Curriculum Vitae</h1>
+        <Link href="/assets/Hoomaan_Nemati_CV_en.pdf" target="_blank" className="btn btn-primary">
+          Download CV
         </Link>
       </Hero>
-      <section className="flex flex-col items-center p-4 md:p-8">
-        <div className="container max-w-screen-xl">
-          <Experiences />
-          <Frame as="hr" className="my-8" />
-          <Skills />
-          <Frame as="hr" className="my-8" />
-          <Honors />
-          <Frame as="hr" className="my-8" />
-          <Education />
-          <Frame as="hr" className="my-8" />
-          <Licenses />
-        </div>
+      <section className="mx-auto max-w-screen-xl px-4 py-8">
+        <Experiences />
+        <hr className="my-12" />
+        <Skills />
+        <hr className="my-12" />
+        <Honors />
+        <hr className="my-12" />
+        <Education />
+        <hr className="my-12" />
+        <Licenses />
       </section>
     </>
   );

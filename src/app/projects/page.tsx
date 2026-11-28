@@ -1,17 +1,20 @@
 import Icon, { faExternalLink } from "@/components/Icon";
 
-import Frame from "@/components/Frame";
-import Text from "@/components/Text";
 import Hero from "@/components/Hero";
 import Card from "@/components/Card";
 import Link from "next/link";
+import { meta } from "../site";
+
+export const metadata = meta(
+  "Projects",
+  "Open-source and course projects by Hoomaan Nemati: Go modules, Ansible roles, Terraform modules, BPMS and more.",
+  "/projects/",
+);
 
 function Published() {
   return (
     <>
-      <Text id="published" as="h2" className="warning">
-        Published Projects
-      </Text>
+      <h2 id="published">Published Projects</h2>
       <Card date="" link="https://github.com/ckoliber/gocrud" title="GoCRUD" subtitle="Go Module" location="">
         <ul>
           <li>Seamless Huma integration: register a repository and get CRUD routes generated for your model</li>
@@ -297,9 +300,7 @@ function Published() {
 function Course() {
   return (
     <>
-      <Text id="course" as="h2" className="warning">
-        Course Projects
-      </Text>
+      <h2 id="course">Course Projects</h2>
       <Card
         date="Fall 2022"
         link="https://github.com/ckoliber/nlpexercises"
@@ -568,15 +569,13 @@ function Course() {
 export default function Page() {
   return (
     <>
-      <Hero image="/images/break_projects.jpg" height="70vh">
-        <Text as="h1">Projects</Text>
+      <Hero nav="/projects/" image="/images/break_projects.webp" height="50svh">
+        <h1>Projects</h1>
       </Hero>
-      <section className="flex flex-col items-center p-4 md:p-8">
-        <div className="container max-w-screen-xl">
-          <Published />
-          <Frame as="hr" className="my-8" />
-          <Course />
-        </div>
+      <section className="mx-auto max-w-screen-xl px-4 py-8">
+        <Published />
+        <hr className="my-12" />
+        <Course />
       </section>
     </>
   );

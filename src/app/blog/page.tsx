@@ -1,28 +1,28 @@
-import Text from "@/components/Text";
 import Hero from "@/components/Hero";
 import Card from "@/components/Card";
 import Link from "next/link";
 
 import { generateStaticParams } from "./[id]/page";
+import { meta } from "../site";
+
+export const metadata = meta("Blog", "Articles by Hoomaan Nemati on DevOps, infrastructure and software engineering.", "/blog/");
 
 export default async function Page() {
   const posts = await generateStaticParams();
 
   return (
     <>
-      <Hero image="/images/break_projects.jpg" height="70vh">
-        <Text as="h1">Blog</Text>
+      <Hero nav="/blog/" image="/images/break_projects.webp" height="50svh">
+        <h1>Blog</h1>
       </Hero>
-      <section className="flex flex-col items-center p-4 md:p-8">
-        <div className="container max-w-screen-xl">
-          {posts.map(({ id, frontmatter }, idx) => (
-            <Link key={idx} href={`/blog/${id}`}>
-              <Card logo={frontmatter.logo as string} date={frontmatter.date as string} title={frontmatter.title as string}>
-                <Text as="p">{frontmatter.description as string}</Text>
-              </Card>
-            </Link>
-          ))}
-        </div>
+      <section className="mx-auto max-w-screen-xl px-4 py-8">
+        {posts.map(({ id, frontmatter }) => (
+          <Link key={id} href={`/blog/${id}/`} className="block hover:text-inherit">
+            <Card logo={frontmatter.logo as string} date={frontmatter.date as string} title={frontmatter.title as string}>
+              <p className="line-clamp-3 text-base-content/80">{frontmatter.description as string}</p>
+            </Card>
+          </Link>
+        ))}
       </section>
     </>
   );
