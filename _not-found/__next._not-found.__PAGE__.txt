@@ -1,0 +1,28 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/0eg9e4_k5xl4i.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:I[90861,["$3"],"default"]
+b:I[22016,["$3"],""]
+c:I[96867,["$3"],"default"]
+d:I[97367,["$3"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$3"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$3"],"$13"]
+15:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","section",null,{"className":"w-full flex flex-col justify-center text-center align-middle gap-8 p-4","style":{"backgroundImage":"url(/images/hero.jpg)","backgroundPosition":"center","backgroundSize":"cover","height":"100vh"},"children":["$","div",null,{"className":"flex flex-col items-center","children":[["$","$La",null,{"as":"h1","children":"Page Not Found!"}],["$","$Lb",null,{"href":"/","children":["$","$Lc",null,{"as":"button","size":"small","type":"hftagon","className":"mt-8 px-8 py-4","children":"Goto Home"}]}]]}]}],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Hoomaan Nemati"}],["$","meta","1",{"name":"description","content":"Personal website"}],["$","meta","2",{"name":"keywords","content":"ckoliber,Hoomaan,Nemati,blog,personal,portfolio,Hoomaan Nemati,computer science,biology,cloud"}],["$","meta","3",{"property":"og:title","content":"Hoomaan Nemati"}],["$","meta","4",{"property":"og:description","content":"Personal website"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:creator","content":"@ckoliber"}],["$","meta","8",{"name":"twitter:title","content":"Hoomaan Nemati"}],["$","meta","9",{"name":"twitter:description","content":"Personal website"}],["$","link","10",{"rel":"icon","href":"/images/favicon.ico"}],["$","$L15","11",{}]]}]}],null]}],null]}],"p":"$@16","v":null,"s":"$8"}},"a":"$@17","u":"$@18","b":"Joz6C-zNeBM6fIhGJPYD3"}
+f:null
+18:true
+8:300
+8:C
+17:0
+6:"$undefined"
+16:"$undefined"
+10:"$undefined"

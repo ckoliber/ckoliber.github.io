@@ -1,0 +1,32 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/0eg9e4_k5xl4i.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+c:"/_next/static/chunks/2u35i-qmgyqu2.js"
+d:I[90861,["$3","$c"],"default"]
+e:I[22016,["$3","$c"],""]
+12:"ViewportBoundary"
+13:I[97367,["$3"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$3"],"$14"]
+16:"$Sreact.suspense"
+17:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","section",null,{"className":"w-full flex flex-col justify-center text-center align-middle gap-8 p-4","style":{"backgroundImage":"url(https://source.unsplash.com/A-NVHPka9Rk/1920x1280)","backgroundPosition":"center","backgroundSize":"cover","height":"70vh"},"children":["$","$Ld",null,{"as":"h1","children":"Hello World"}]}],["$","section",null,{"className":"flex flex-col items-center p-4 md:p-8","children":["$","div",null,{"className":"container max-w-screen-xl","children":[["$","$Ld",null,{"children":"Abest annos scire hospitio pulsarunt quamquam adverti","as":"h1"}],"\n",["$","$Ld",null,{"children":"Manus lignoque","as":"h2"}],"\n",["$","$Ld",null,{"children":["Lorem markdownum possit confusaque nymphas ",["$","strong",null,{"children":"truculenta viae ad"}]," quem, oculorum\ncuspidis, ille loco in. Paelice torum finito quos torruit inter rettulit recens\ntemptaminis ",["$","em",null,{"children":"sunt sensibus"}],", collis inmunemque detrahat efficiet, in!"],"as":"p"}],"\n",["$","ul",null,{"children":["\n",["$","li",null,{"children":"Nostra sopita"}],"\n",["$","li",null,{"children":"Esse solet Pallade"}],"\n",["$","li",null,{"children":"Simul tristi novem dives ut leaena quaerit"}],"\n",["$","li",null,{"children":"Longa illam possis Hippothousque vehit blando aequora"}],"\n",["$","li",null,{"children":"Vinci dum omnibus navem non forma navis"}],"\n"]}],"\n",["$","$Ld",null,{"children":["Hector celebrare petendum pieros ab subito vespere hoc anas puellari culta ab\nhabebis et colit tamen cupit viridesque domos. Nostrae in iuvenis magnosque\nmanant trepidum inguine: viae nervis, nimium quin: per. Haec e visae decipit\nfontibus possem Hyries et exaudi haec timeam ",["$","strong",null,{"children":"nemus"}],". Fuerunt tum cum saepius\nquaeritur distantia vobis. Tantum paene te stupuit venturas ecce siquidem et\nhabuit Cereris litore tenet paulatim ignes."],"as":"p"}],"\n",["$","$Ld",null,{"children":"Liceat crinibus garrula iactatis et nudum me","as":"h2"}],"\n",["$","$Ld",null,{"children":["Renovatus Thaumantias illuc gravidis nutrimen plura ero ",["$","$Le",null,{"href":"http://iactabimur.io/etillam","children":"eligit\nlanugine"}]," tenuisse et fuerat Hippodamen nota,\n",["$","strong",null,{"children":"columbas"}],". Venisse cavae fit pectore nec inque studio cum corpus: quos\nStheneleia. Dracones inhospita onerosa, lateat, deus nocte tibi pater nympha\nserta hic iacent Demoleon busta et."],"as":"p"}],"\n",["$","pre",null,{"children":["$","code",null,{"className":"language-javascript","children":"if (exabyteDisk(262834, 470408)) {\n  supercomputerWinPage.ddr.pop_hertz_boot(displayParty);\n  firmware_direct += adapterSnippetImage;\n  vdu_spyware(mamp_graphic_cdn, recycle_netmask);\n}\nvar commercialJsf = pharming;\nultra.storage_copyright(-2 * 488073 + bit);\nbyteBrouter = 8 - memory_hardening_left + wildcard + query_teraflops_ring + barKindle + 5;\n"}]}],"\n",["$","$Ld",null,{"children":["Suae oblitus argentea adapertaque esse erubuit. Olivae oris. Dant contagia, tuum\nipsa donec est, ab Solis ",["$","em",null,{"children":"reddit et"}],". Una in mihi iaculum montis in nunc in\n",["$","strong",null,{"children":"tibique sumptis inmemor"}],", in an ",["$","$Le",null,{"href":"http://medii.org/nec","children":"nec"}]," ligo desunt\nbracchia bellum; arma."],"as":"p"}],"\n",["$","$Ld",null,{"children":["Lacteus austrum, petis quibus inmensum ad Dianae aetherias saucia vestigia\nundas; antro. Vitiataque nonaque fugio ponit est, ",["$","em",null,{"children":"posse"}]," Agaue, ludit putes\nMusae pocula cinerem innumeraeque hominis carpit. Locoque patruo. Et usque dixit\nut sacra semper color, Helopsque ",["$","strong",null,{"children":"iam poteras figere"}]," pulcherrime cruor donec."],"as":"p"}]]}]}]],["$Lf"],"$L10"]}],"p":"$@11","v":null,"s":"$8"}}]]
+9:[["children",{"s":{"n":"id","t":"d","k":"1","s":[]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$7","s":"$8"},"c":"$Qb"}]]
+1:[["children",{"s":"blog","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Hoomaan Nemati"}],["$","meta","1",{"name":"description","content":"Personal website"}],["$","meta","2",{"name":"keywords","content":"ckoliber,Hoomaan,Nemati,blog,personal,portfolio,Hoomaan Nemati,computer science,biology,cloud"}],["$","meta","3",{"property":"og:title","content":"Hoomaan Nemati"}],["$","meta","4",{"property":"og:description","content":"Personal website"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:creator","content":"@ckoliber"}],["$","meta","8",{"name":"twitter:title","content":"Hoomaan Nemati"}],["$","meta","9",{"name":"twitter:description","content":"Personal website"}],["$","link","10",{"rel":"icon","href":"/images/favicon.ico"}],["$","$L17","11",{}]]}]}],null]}],null]}],"p":"$@18","v":null,"s":"$8"}},"a":"$@19","u":"$@1a","b":"Joz6C-zNeBM6fIhGJPYD3"}
+1b:I[97367,["$3"],"OutletBoundary"]
+f:["$","script","script-0",{"src":"/_next/static/chunks/2u35i-qmgyqu2.js","async":true}]
+10:["$","$L1b",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]
+1a:true
+8:300
+1c:null
+8:C
+19:0
+a:"$undefined"
+6:"$undefined"
+18:"$undefined"
+11:"$undefined"
