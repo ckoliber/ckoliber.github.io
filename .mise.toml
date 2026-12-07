@@ -6,7 +6,7 @@ task_config.includes = [
 ]
 
 [tools]
-node = "26.13.1"
+node = "26.14.0"
 
 [tasks."node:deps"]
 run = "npm install"
